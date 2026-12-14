@@ -55,21 +55,28 @@ minimumReleaseAgeExclude:
 #   with it). glob 7, minimatch 3/5 and serialize-javascript 4 come from
 #   microbundle, a library-bundler CLI that @swup plugins list as a dependency
 #   and this build never executes.
+#   css-what 6/7 -> 8: 8.0 only dropped the CommonJS build (its exports and
+#   types match 6 and 7). The css-select 4/5/6 consumers (node-html-parser,
+#   svgo) still require() it, which Node >= 20.19 loads as ESM (no top-level
+#   await in css-what), and .node-version pins 24.
 overrides:
   "@xmldom/xmldom@<0.8.15": "^0.8.15"
   "brace-expansion@>=1.0.0 <1.1.21": "^1.1.21"
   "brace-expansion@>=2.0.0 <2.1.7": "^2.1.7"
   "brace-expansion@>=5.0.0 <5.0.12": "^5.0.12"
   "colord@<2.9.4": "^2.9.4"
+  "cross-spawn@>=7.0.0 <7.1.1": "^7.1.1"
+  "css-what@<8.1.0": "^8.1.0"
   "devalue@<5.9.3": "^5.9.3"
   "fast-uri@<3.1.9": "^3.1.9"
-  "glob@>=7.0.0 <14.0.2": "^14.0.2"
+  "fast-xml-parser@<5.12.1": "^5.12.1"
+  "glob@>=7.0.0 <14.0.6": "^14.0.6"
   "js-yaml@>=3.0.0 <3.15.2": "^3.15.2"
   "js-yaml@>=4.0.0 <4.3.2": "^4.3.2"
   # katex 0.18.11 is deprecated upstream ("accidentally published with
   # breaking changes"); 0.18.10 is the last good 0.18 release.
   "katex@<0.18.2": "0.18.10"
-  "minimatch@<11.0.1": "^11.0.1"
+  "minimatch@<11.0.8": "^11.0.8"
   "nanoid@>=3.0.0 <3.3.18": "^3.3.18"
   "postcss@>=8.0.0 <8.5.23": "^8.5.23"
   "postcss-selector-parser@>=6.0.0 <6.1.5": "^6.1.5"
@@ -80,6 +87,7 @@ overrides:
   "source-map-js@<1.2.2": "^1.2.2"
   "svgo@>=2.0.0 <2.8.4": "^2.8.4"
   "svgo@>=3.0.0 <3.3.5": "^3.3.5"
+  "terser@>=5.0.0 <5.51.3": "^5.51.3"
   "undici@>=7.0.0 <7.30.1": "^7.30.1"
   "vite@>=8.0.0 <8.1.6": "^8.1.6"
   "zod@>=4.0.0 <4.6.6": "^4.6.6"

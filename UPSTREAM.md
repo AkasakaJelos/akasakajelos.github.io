@@ -114,6 +114,21 @@ README*, logo.png, _frontmatter.json
   comment iframe. Refresh the vendored copy from https://giscus.app/client.js
   when giscus changes its embed, and re-apply both patches.
 
+- Security audit (2026-12): astro 7.4.4 -> 7.4.14 and @astrojs/svelte 9.0.1 ->
+  9.1.6 (two XSS advisories and an image-endpoint path traversal);
+  fast-xml-parser 5.12.1; overrides for cross-spawn, glob, minimatch, terser
+  and css-what. css-what 6/7 -> 8 is cross-major (see pnpm-workspace.yaml).
+- utils/crypto-utils.ts: salt and IV are random per encryption. Upstream
+  derived both from HMAC(password, slug), so the published salt was a
+  one-HMAC password check that skipped PBKDF2, and re-encrypting an edited
+  post reused the AES-GCM nonce. PBKDF2 raised to 600000 iterations (OWASP);
+  Encryptor no longer takes `slug`. tests/crypto.test.mjs now imports the real
+  module and fails if PasswordProtection.astro's inline constants drift.
+- JSON-LD is serialized by utils/json-ld.ts, which escapes "<" so a title
+  containing "</script>" cannot end the element. The ::github directive only
+  accepts GitHub owner/repo characters, since `repo` is spliced into an inline
+  script. Both are covered by tests/script-context.test.mjs.
+
 ## After Task 2
 
 - pnpm audit: 0 advisories reported (registry metadata counts only the three

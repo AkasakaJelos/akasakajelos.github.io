@@ -22,6 +22,7 @@ import { i18n } from "@i18n/translation";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
 import { renderPostContent } from "@utils/content-renderer";
 import { getSortedPosts } from "@utils/content-utils";
+import { serializeJsonLd } from "@utils/json-ld";
 import {
 	generatePermalinkSlug,
 	hasCustomPermalink,
@@ -131,7 +132,7 @@ const jsonLd = {
 		is:inline
 		slot="head"
 		type="application/ld+json"
-		set:html={JSON.stringify(jsonLd)}
+		set:html={serializeJsonLd(jsonLd)}
 	/>
 	<script>
 		import("../scripts/right-sidebar-layout.js");
@@ -240,7 +241,6 @@ const jsonLd = {
 				isEncrypted ? (
 					<Encryptor
 						password={entry.data.password}
-						slug={entry.id}
 						hint={entry.data.passwordHint}
 					>
 						<Markdown class="mb-6 markdown-content onload-animation">

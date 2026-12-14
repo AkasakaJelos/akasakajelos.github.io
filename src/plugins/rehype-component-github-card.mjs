@@ -1,6 +1,12 @@
 /// <reference types="mdast" />
 import { h } from "hastscript";
 
+// GitHub's own character sets for owner and repository names. `repo` is
+// spliced into the inline script below, so anything else (a quote, a
+// backslash, "</script>") is refused instead of escaped.
+const REPO_PATTERN =
+	/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})\/[A-Za-z0-9._-]{1,100}$/;
+
 /**
  * Creates a GitHub Card component.
  *
@@ -16,7 +22,7 @@ export function GithubCardComponent(properties, children) {
 		]);
 	}
 
-	if (!properties.repo?.includes("/")) {
+	if (!REPO_PATTERN.test(properties.repo ?? "")) {
 		return h(
 			"div",
 			{ class: "hidden" },
